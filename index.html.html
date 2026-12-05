@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b25">
+<title>Kỷ Niệm Lớp — Những năm tháng không quên</title>
+<style>
+:root{--bg:#f5f4ef;--paper:#fff;--ink:#202b26;--muted:#78827c;--green:#285b48;--green2:#dcebe2;--line:#e7e9e3;--gold:#d7ad62;--danger:#b94b42;--shadow:0 12px 36px #20372b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.wrap{max-width:1120px;margin:auto;padding:0 18px}
+header{background:#172b25;color:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 20px #0002}.top{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}.brandmark{width:38px;height:38px;border-radius:13px;background:#e9d9b7;color:#254635;display:grid;place-items:center;font-size:20px}.topright{display:flex;align-items:center;gap:8px}.nav{display:none;position:absolute;top:calc(100% - 4px);right:18px;width:min(250px,calc(100vw - 24px));flex-direction:column;gap:2px;background:#fff;color:var(--ink);padding:8px;border-radius:16px;box-shadow:0 18px 50px #0004;border:1px solid var(--line);z-index:20}.nav.open{display:flex}.nav button{white-space:nowrap;width:100%;text-align:left;background:transparent;color:var(--ink);padding:11px 14px;border-radius:10px}.nav button.active,.nav button:hover{background:var(--green2);color:var(--green)}.nav button.logout{margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;color:var(--danger)}.nav button.logout:hover{background:#fae7e4;color:var(--danger)}header .wrap{position:relative}.menubtn{display:inline-flex;align-items:center;gap:8px;font-weight:700}@media(max-width:520px){.nav{right:12px}}
+.btn{padding:10px 15px;border-radius:12px;background:var(--green);color:white;font-weight:650}.btn.secondary{background:var(--green2);color:var(--green)}.btn.ghost{background:transparent;color:inherit;border:1px solid var(--line)}.btn.danger{background:#fae7e4;color:var(--danger)}.btn:disabled{opacity:.5;cursor:not-allowed}
+main{padding:24px 0 60px}.hero{background:linear-gradient(110deg,#1d3b30ee,#315d48d9),url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80') center/cover;color:white;border-radius:25px;padding:36px;min-height:230px;display:flex;flex-direction:column;justify-content:end;box-shadow:var(--shadow)}.hero h1{font:700 clamp(28px,5vw,46px)/1.1 Georgia,serif;margin:0 0 10px}.hero p{max-width:600px;color:#e4eee7;margin:0}.hero .eyebrow{color:#e9d9b7;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;margin-top:22px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 12px}.sectionhead h2{font:700 24px Georgia,serif;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f8f8f4;border-radius:14px;padding:13px}.stat b{display:block;font:700 23px Georgia;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
+.field{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;outline:none}.field:focus{border-color:#6c9c81;box-shadow:0 0 0 3px #6c9c811c}textarea.field{min-height:100px;resize:vertical}.formrow{display:flex;gap:9px}.formrow>*{flex:1}.posthead{display:flex;align-items:center;gap:10px}.avatar{width:40px;height:40px;border-radius:50%;background:var(--green2);color:var(--green);display:grid;place-items:center;font-weight:800;flex:none;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.postname{font-weight:750}.postbody{white-space:pre-wrap;margin:14px 0}.media{width:100%;max-height:520px;object-fit:contain;border-radius:13px;background:#f1f2ee;margin-top:10px}.postactions{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.postactions button{background:#f5f6f2;color:#52635a;border-radius:20px;padding:7px 12px}.postactions button.liked{background:#fbe8e6;color:#b94b42}
+.composer{border:1px solid #dce8df;background:linear-gradient(145deg,#fff,#fbfdfb)}
+.composer textarea{min-height:125px;font-size:15px}
+.composer-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.file-picker{display:inline-flex;align-items:center;justify-content:center}
+.counter{margin-left:auto;font-variant-numeric:tabular-nums}
+.composer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.post-preview{margin-top:12px;padding:10px;border:1px dashed #cbd9ce;border-radius:12px;background:#f8faf7}
+.post-preview img,.post-preview video{display:block;max-width:100%;max-height:260px;border-radius:9px;margin-top:8px}
+.post-preview button{margin-top:8px}
+@media(max-width:520px){.composer-bottom{align-items:stretch;flex-direction:column}.composer-bottom .btn{width:100%}}
+.comments{margin-top:12px}.comment{padding:9px 0;border-bottom:1px solid #f0f1ed}.comment:last-child{border:0}.commentform{display:flex;gap:7px;margin-top:10px}.commentform input{min-width:0}.sidebox h3{margin:0 0 12px;font:700 19px Georgia}.timeline{border-left:2px solid #d9e5dc;padding-left:16px}.event{position:relative;margin:0 0 16px}.event:before{content:"";position:absolute;left:-22px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--gold);border:2px solid white}.event b{display:block}.authscreen{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(130deg,#172b25,#47745b)}.authbox{width:min(440px,100%);background:white;border-radius:22px;padding:26px;box-shadow:0 25px 80px #0003}.authbox h1{font:700 30px Georgia;margin:0 0 4px}.authbox .field{margin:7px 0 12px}.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1;padding:9px;border-radius:10px;background:#f1f3ef}.tabs button.active{background:var(--green);color:white}.notice{padding:11px 13px;border-radius:11px;background:#fff5df;color:#795b20;font-size:13px;margin:12px 0}.success{background:#e7f4e9;color:#28603c}.error{background:#fbe8e6;color:#9d342e}.empty{text-align:center;padding:30px;color:var(--muted)}.member{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.member:last-child{border:0}.member .grow{flex:1;min-width:0}.pill{display:inline-block;border-radius:20px;background:#edf3ee;color:#41634f;padding:3px 9px;font-size:11px}.vtick{display:inline-flex;vertical-align:-3px;margin-left:4px;flex:none}.vtick svg{display:block}.sitefooter{background:#f4f7f5;border-top:1px solid var(--line);margin-top:8px}.sitefooter .fwrap{max-width:1120px;margin:auto;padding:36px 18px calc(22px + env(safe-area-inset-bottom,0px))}.sitefooter .fbrand{font:700 28px/1.2 Georgia,serif;color:#172b25;margin:0 0 10px}.sitefooter .fdesc{color:#5f6d65;font-size:16px;line-height:1.75;max-width:560px;margin:0 0 28px}.sitefooter h3{font-size:18px;margin:0 0 14px;color:#172b25}.sitefooter .frow{display:inline-flex;align-items:center;gap:12px;color:#172b25;text-decoration:none;font-size:16px;word-break:break-all}.sitefooter .frow svg{flex:none}.sitefooter .fcopy{border-top:1px solid #d6dcd8;margin-top:30px;padding-top:16px;color:#78827c;font-size:13px}.profilehead{display:flex;align-items:center;gap:14px;margin-bottom:16px}.avatar.big{width:64px;height:64px;font-size:26px}.profilehead .pname{font:700 22px Georgia,serif}.fieldlabel{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}.card h3.ptitle{margin:0 0 4px;font:700 19px Georgia,serif}.bio{white-space:pre-wrap;color:#5f6d65;font-size:13px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#userLabel{cursor:pointer}.pmsg{margin-top:10px}.sitefooter .flist{display:flex;flex-direction:column;align-items:flex-start;gap:14px}.nav a.menulink{display:block;padding:11px 14px;border-radius:10px;color:var(--ink);text-decoration:none}.nav a.menulink:hover{background:var(--green2);color:var(--green)}.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172b25;color:white;padding:11px 17px;border-radius:12px;z-index:30;box-shadow:var(--shadow);max-width:90%;text-align:center}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hero{padding:25px;min-height:210px}.top{height:58px}.topright .userlabel{display:none}}
+@media(max-width:520px){.wrap{padding:0 12px}.hero{border-radius:18px}.card{padding:14px}.sidebar{display:block}.stats{gap:6px}.stat{padding:10px}.stat b{font-size:20px}.formrow{display:block}.formrow>*{margin-bottom:8px}.postactions{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div id="authView" class="authscreen">
+  <div class="authbox">
+    <div class="brand" style="color:#234735"><div class="brandmark">✦</div><div>KỶ NIỆM LỚP<div class="small muted" style="font-weight:500">Những năm tháng không quên</div></div></div>
+    <h1 style="margin-top:24px">Chào mừng trở lại</h1><p class="muted" style="margin-top:0">Không gian riêng để cả lớp lưu giữ thanh xuân.</p>
+    <div class="tabs"><button id="tabLogin" class="active" type="button">Đăng nhập</button><button id="tabSignup" type="button">Tạo tài khoản</button></div>
+    <div id="loginPanel">
+      <label class="small muted">Email</label><input id="loginEmail" class="field" type="email" autocomplete="username" placeholder="email@example.com">
+      <label class="small muted">Mật khẩu</label><input id="loginPass" class="field" type="password" autocomplete="current-password" placeholder="Mật khẩu">
+      <button id="loginBtn" class="btn" style="width:100%;margin-top:8px">Đăng nhập</button>
+      <button id="resetBtn" class="btn ghost" style="width:100%;margin-top:8px">Quên mật khẩu?</button>
+    </div>
+    <div id="signupPanel" class="hidden">
+      <div class="notice">Bạn cần email, mật khẩu và mã kích hoạt do quản trị viên cấp. Nếu được Admin tạo sẵn tài khoản, hãy đăng nhập ở tab bên cạnh.</div>
+      <label class="small muted">Họ và tên</label><input id="signupName" class="field" placeholder="Tên hiển thị">
+      <label class="small muted">Email</label><input id="signupEmail" class="field" type="email" placeholder="email@example.com">
+      <label class="small muted">Mật khẩu (ít nhất 8 ký tự)</label><input id="signupPass" class="field" type="password" minlength="8" placeholder="Tạo mật khẩu">
+      <label class="small muted">Mã kích hoạt</label><input id="signupCode" class="field" placeholder="Nhập mã được cấp">
+      <button id="signupBtn" class="btn" style="width:100%;margin-top:8px">Tạo tài khoản</button>
+    </div>
+    <div id="activatePanel" class="hidden">
+      <div class="notice">Tài khoản của bạn đã đăng nhập nhưng chưa được kích hoạt. Hãy nhập mã kích hoạt do quản trị viên cấp.</div>
+      <label class="small muted">Mã kích hoạt</label><input id="activateCode" class="field" placeholder="Nhập mã được cấp">
+      <button id="activateBtn" class="btn" style="width:100%;margin-top:8px">Kích hoạt tài khoản</button>
+      <button id="activateLogout" class="btn ghost" style="width:100%;margin-top:8px">Đăng xuất</button>
+    </div>
+    <div id="authMsg" class="notice hidden"></div>
+    <p class="small muted" style="margin:18px 0 0">Chỉ thành viên được cấp quyền mới truy cập được không gian lớp.</p>
+    <p class="small" style="margin:8px 0 0">Cần hỗ trợ? <a href="https://discord.gg/S3mvtzbA4" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:650">Vào Discord</a></p>
+  </div>
+</div>
+
+<div id="appView" class="hidden">
+<header><div class="wrap">
+  <div class="top"><div class="brand"><div class="brandmark">✦</div><span>KỶ NIỆM LỚP</span></div>
+    <div class="topright"><span id="userLabel" class="userlabel small"></span><button id="menuBtn" class="btn secondary menubtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="nav"><span aria-hidden="true">☰</span> Menu</button></div>
+  </div>
+  <nav class="nav" id="nav">
+    <button data-page="home" class="active">Trang chủ</button><button data-page="feed">Bài viết</button><button data-page="members">Thành viên</button><button data-page="timeline">Dòng thời gian</button><button data-page="profile">Hồ sơ</button><button data-page="admin" id="adminNav" class="hidden">Quản trị</button><a class="menulink" href="https://discord.gg/S3mvtzbA4" target="_blank" rel="noopener noreferrer">Hỗ trợ (Discord)</a><button id="logoutBtn" class="logout" type="button">Đăng xuất</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section id="homePage">
+    <div class="hero"><div class="eyebrow">Our memories · Our class</div><h1>Thanh xuân ấy,<br>chúng ta đã cùng nhau.</h1><p>Một nơi để trở về, xem lại những khoảnh khắc, những câu chuyện và tình bạn vẫn còn nguyên vẹn theo năm tháng.</p></div>
+    <div class="grid"><div>
+      <div class="sectionhead"><h2>Kỷ niệm mới nhất</h2><button class="btn secondary" data-goto="feed">Xem tất cả</button></div>
+      <div id="homePosts"></div>
+    </div><aside class="sidebar">
+      <div class="card sidebox"><h3>Ngôi nhà chung</h3><p class="muted small">Nơi mỗi thành viên góp một mảnh ký ức để tạo nên câu chuyện của cả lớp.</p><div class="stats"><div class="stat"><b id="statMembers">—</b><span>Thành viên</span></div><div class="stat"><b id="statPosts">—</b><span>Bài viết</span></div><div class="stat"><b id="statPhotos">—</b><span>Ảnh/video</span></div></div></div>
+      <div class="card sidebox"><h3>Nhắc nhớ</h3><div class="timeline"><div class="event"><b>Ngày đầu gặp gỡ</b><span class="small muted">Mọi chuyện bắt đầu từ đây</span></div><div class="event"><b>Những mùa thi</b><span class="small muted">Cùng cố gắng, cùng trưởng thành</span></div><div class="event"><b>Ngày chia tay</b><span class="small muted">Tạm biệt không có nghĩa là kết thúc</span></div></div></div>
+    </aside></div>
+  </section>
+  <section id="feedPage" class="hidden">
+    <div class="sectionhead"><h2>Bảng tin lớp</h2><span class="muted small">Chia sẻ điều bạn muốn lưu giữ</span></div>
+    <div class="card composer">
+      <div class="posthead" style="margin-bottom:12px">
+        <div id="composerAvatar" class="avatar">?</div>
+        <div><div class="postname" id="composerName">Thành viên</div><div class="small muted">Chia sẻ với các bạn trong lớp</div></div>
+      </div>
+      <label class="small muted" for="postText">Bạn đang nghĩ gì?</label>
+      <textarea id="postText" class="field" maxlength="5000" placeholder="Kể một kỷ niệm, đăng lời nhắn hoặc chia sẻ khoảnh khắc đáng nhớ với cả lớp..."></textarea>
+      <div class="composer-tools">
+        <label class="btn secondary file-picker" for="postFile">＋ Ảnh / Video</label>
+        <input id="postFile" class="hidden" type="file" accept="image/*,video/*">
+        <span id="postFileName" class="small muted">Chưa chọn tệp</span>
+        <span class="small muted counter" id="postCounter">0/5000</span>
+      </div>
+      <div id="postPreview" class="post-preview hidden"></div>
+      <div class="composer-bottom">
+        <span class="small muted">Bài viết sẽ hiển thị trong bảng tin lớp.</span>
+        <button id="publishBtn" class="btn">Đăng bài</button>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">Có thể đăng văn bản, hình ảnh hoặc video. Dung lượng tối đa 50 MB mỗi tệp.</p>
+    </div>
+    <div id="feedPosts"></div>
+  </section>
+  <section id="membersPage" class="hidden"><div class="sectionhead"><h2>Thành viên lớp</h2></div><div class="card"><input id="memberSearch" class="field" placeholder="Tìm theo tên hoặc email..."><div id="memberList" style="margin-top:10px"></div></div></section>
+  <section id="timelinePage" class="hidden"><div class="sectionhead"><h2>Dòng thời gian</h2></div><div class="card"><div class="timeline"><div class="event"><b>Ngày tựu trường</b><span class="small muted">Bắt đầu một hành trình mới</span></div><div class="event"><b>Những hoạt động đáng nhớ</b><span class="small muted">Văn nghệ, thể thao, dã ngoại và nhiều hơn nữa</span></div><div class="event"><b>Ngày bế giảng</b><span class="small muted">Khép lại một chặng đường, mở ra nhiều hành trình</span></div></div><p class="small muted">Quản trị viên có thể cập nhật các mốc thời gian trong phiên bản tiếp theo.</p></div></section>
+  <section id="profilePage" class="hidden">
+    <div class="sectionhead"><h2>Hồ sơ của tôi</h2></div>
+    <div style="max-width:620px">
+      <div class="card">
+        <div class="profilehead"><div id="pfAvatar" class="avatar big">?</div><div><div class="pname" id="pfName"></div><div class="small muted" id="pfRole"></div></div></div>
+        <h3 class="ptitle">Thông tin cá nhân</h3>
+        <label class="fieldlabel" for="pfDisplayName">Tên hiển thị</label>
+        <input id="pfDisplayName" class="field" maxlength="60" placeholder="Họ và tên">
+        <label class="fieldlabel" for="pfBio">Tiểu sử <span id="pfBioCount">0/300</span></label>
+        <textarea id="pfBio" class="field" maxlength="300" placeholder="Giới thiệu đôi nét về bạn..."></textarea>
+        <button id="pfSaveBtn" class="btn" style="margin-top:12px">Lưu thông tin</button>
+      </div>
+      <div class="card">
+        <h3 class="ptitle">Email</h3>
+        <p class="small muted" style="margin:0 0 6px">Email hiện tại: <b id="pfEmail"></b></p>
+        <label class="fieldlabel" for="pfNewEmail">Email mới</label>
+        <input id="pfNewEmail" class="field" type="email" autocomplete="email" placeholder="email.moi@example.com">
+        <button id="pfEmailBtn" class="btn secondary" style="margin-top:12px">Đổi email</button>
+        <div id="pfEmailMsg" class="notice pmsg hidden"></div>
+      </div>
+      <div class="card">
+        <h3 class="ptitle">Đổi mật khẩu</h3>
+        <label class="fieldlabel" for="pfOldPass">Mật khẩu hiện tại</label>
+        <input id="pfOldPass" class="field" type="password" autocomplete="current-password">
+        <label class="fieldlabel" for="pfNewPass">Mật khẩu mới (ít nhất 8 ký tự)</label>
+        <input id="pfNewPass" class="field" type="password" autocomplete="new-password">
+        <label class="fieldlabel" for="pfNewPass2">Nhập lại mật khẩu mới</label>
+        <input id="pfNewPass2" class="field" type="password" autocomplete="new-password">
+        <button id="pfPassBtn" class="btn secondary" style="margin-top:12px">Đổi mật khẩu</button>
+        <div id="pfPassMsg" class="notice pmsg hidden"></div>
+      </div>
+    </div>
+  </section>
+  <section id="adminPage" class="hidden">
+    <div class="sectionhead"><h2>Bảng quản trị</h2><span class="pill" id="rolePill">ADMIN</span></div>
+    <div class="grid"><div>
+      <div class="card"><h3 style="margin-top:0">Cấp tài khoản mới</h3><p class="small muted">Tạo trực tiếp tài khoản email/mật khẩu cho thành viên. Chỉ Owner/Admin được phép.</p>
+        <input id="newName" class="field" placeholder="Họ và tên" style="margin-bottom:8px"><input id="newEmail" class="field" type="email" placeholder="Email thành viên" style="margin-bottom:8px"><input id="newPassword" class="field" type="password" placeholder="Mật khẩu tạm (ít nhất 8 ký tự)" style="margin-bottom:8px">
+        <select id="newRole" class="field" style="margin-bottom:8px"><option value="member">Member</option><option value="teacher">Giáo viên</option><option value="admin">Admin (chỉ Owner)</option></select><button id="createUserBtn" class="btn">Tạo tài khoản</button><div id="createdUser" class="notice hidden"></div>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Tạo mã kích hoạt</h3><p class="small muted">Thành viên tự đăng ký bằng email, mật khẩu và mã này. Mã chỉ dùng một lần.</p><select id="codeRole" class="field" style="margin-bottom:8px"><option value="Member">Member</option><option value="Teacher">Giáo viên</option><option value="Admin">Admin (chỉ Owner)</option></select><input id="codeLabel" class="field" placeholder="Ghi chú (ví dụ: Thành viên lớp 12A1)" style="margin-bottom:8px"><button id="makeCodeBtn" class="btn secondary">Tạo mã kích hoạt</button><div id="newCode" class="notice hidden"></div></div>
+    </div><div>
+      <div class="card"><h3 style="margin-top:0">Thành viên và quyền hạn</h3><div id="adminMembers"></div></div>
+      <div class="card"><h3 style="margin-top:0">Lưu ý bảo mật</h3><p class="small muted">Không chia sẻ Service Role Key trong HTML. Không gửi mật khẩu qua nhóm chat công khai. Chỉ cấp Admin cho người thật sự tin cậy.</p></div>
+    </div></div>
+  </section>
+</main>
+<footer id="siteFooter" class="sitefooter"><div class="fwrap">
+  <div class="fbrand">Kỷ Niệm Lớp</div>
+  <p class="fdesc">Kỷ Niệm Lớp là không gian riêng để cả lớp lưu giữ những khoảnh khắc, câu chuyện và tình bạn theo năm tháng. Chỉ thành viên được cấp quyền mới truy cập được.</p>
+  <h3>Liên hệ</h3>
+  <div class="flist"><a class="frow" href="mailto:contact@meomuopvn.fun"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span>contact@meomuopvn.fun</span></a><a class="frow" href="https://discord.gg/S3mvtzbA4" target="_blank" rel="noopener noreferrer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg><span>Hỗ trợ trên Discord</span></a></div>
+  <div class="fcopy">© Kỷ Niệm Lớp. Bảo lưu mọi quyền.</div>
+</div></footer>
+</div>
+<div id="toast" class="hidden"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* 1) Điền URL và anon key của dự án Supabase tại đây. KHÔNG BAO GIỜ đặt service_role key trong file này. */
+const SUPABASE_URL = "https://djnvcngmxamphkqntjvj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_YuByL7gQDLY6X2vi9gZIQA_dZDzpJtO";
+const BUCKET = "class-media";
+let sb=null, currentUser=null, myProfile=null, postsCache=[];
+const $=id=>document.getElementById(id);
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3200)}
+function authMessage(msg,type='notice'){$('authMsg').textContent=msg;$('authMsg').className=type}
+function isConfigured(){return !SUPABASE_URL.includes('YOUR_PROJECT')&&!SUPABASE_ANON_KEY.includes('YOUR_')}
+function rk(r){return String(r||'').toLowerCase()}
+const ROLE_LABEL={owner:'Chủ lớp',admin:'Quản trị viên',teacher:'Giáo viên'};
+function badge(role){const t=ROLE_LABEL[rk(role)];return t?`<span class="vtick" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1d9bf0"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:''}
+function roleText(r){const k=rk(r);return k==='owner'?'Owner':k==='admin'?'Admin':k==='teacher'?'Giáo viên':'Member'}
+function roleAdmin(){return !!myProfile&&['owner','admin'].includes(rk(myProfile.role))}
+function safe(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateText(d){return new Date(d).toLocaleString('vi-VN',{dateStyle:'medium',timeStyle:'short'})}
+function avatar(name){return `<div class="avatar">${safe((name||'?').trim().charAt(0).toUpperCase())}</div>`}
+function showAuth(){ try{closeMenu()}catch(_){}$('authView').classList.remove('hidden');$('appView').classList.add('hidden');$('activatePanel').classList.add('hidden');document.querySelector('.tabs').classList.remove('hidden');$('loginPanel').classList.toggle('hidden',!$('tabLogin').classList.contains('active'));$('signupPanel').classList.toggle('hidden',!$('tabSignup').classList.contains('active'))}
+function showActivation(){ showAuth();document.querySelector('.tabs').classList.add('hidden');$('loginPanel').classList.add('hidden');$('signupPanel').classList.add('hidden');$('activatePanel').classList.remove('hidden')}
+function showApp(){ $('authView').classList.add('hidden');$('appView').classList.remove('hidden');updateComposerIdentity();$('userLabel').innerHTML=safe(myProfile?.display_name||currentUser.email)+badge(myProfile?.role);$('adminNav').classList.toggle('hidden',!roleAdmin());$('rolePill').textContent=rk(myProfile?.role||'member').toUpperCase(); }
+async function loadProfile(){const {data,error}=await sb.from('profiles').select('*').eq('id',currentUser.id).single();if(error)throw error;myProfile=data}
+let entering=false;
+async function enterApp(){
+ if(entering)return false;entering=true;
+ try{
+  try{await loadProfile()}catch(e){
+   await sb.auth.signOut();currentUser=null;myProfile=null;showAuth();
+   authMessage('Đăng nhập được nhưng không vào được: '+(e.message||e),'notice error');return false}
+  if(!myProfile.is_active){showActivation();return false}
+  showApp();
+  try{await refreshAll()}catch(e){toast('Không tải được dữ liệu: '+(e.message||e))}
+  return true
+ }finally{entering=false}}
+let busySignup=false;
+async function start(){if(!isConfigured()){showAuth();authMessage('Cần cấu hình SUPABASE_URL và SUPABASE_ANON_KEY trong file HTML trước khi sử dụng. Xem file HƯỚNG_DẪN đi kèm.');return}
+ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const {data:{session}}=await sb.auth.getSession();if(session){currentUser=session.user;await enterApp()}
+ sb.auth.onAuthStateChange((_event,session)=>{if(busySignup)return;if(session&&!currentUser){currentUser=session.user;setTimeout(()=>{enterApp()},0)}else if(!session){currentUser=null;myProfile=null;setTimeout(showAuth,0)}else if(session&&currentUser){currentUser=session.user}});
+}
+$('tabLogin').onclick=()=>{ $('tabLogin').classList.add('active');$('tabSignup').classList.remove('active');$('loginPanel').classList.remove('hidden');$('signupPanel').classList.add('hidden');$('authMsg').classList.add('hidden')};
+$('tabSignup').onclick=()=>{ $('tabSignup').classList.add('active');$('tabLogin').classList.remove('active');$('signupPanel').classList.remove('hidden');$('loginPanel').classList.add('hidden');$('authMsg').classList.add('hidden')};
+$('loginBtn').onclick=async()=>{const btn=$('loginBtn');btn.disabled=true;try{const {data,error}=await sb.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPass').value});if(error)throw error;currentUser=data.user;await enterApp()}catch(e){authMessage(e.message,'notice error')}finally{btn.disabled=false}};
+$('signupBtn').onclick=async()=>{busySignup=true;try{const name=$('signupName').value.trim(),email=$('signupEmail').value.trim(),password=$('signupPass').value,code=$('signupCode').value.trim();if(!name||!email||password.length<8||!code)throw Error('Vui lòng nhập đủ thông tin; mật khẩu tối thiểu 8 ký tự.');const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name}}});if(error)throw error;if(!data.user)throw Error('Không tạo được tài khoản.');if(!data.session){authMessage('Tài khoản đã tạo. Hãy xác minh email theo thư Supabase gửi đến, sau đó đăng nhập và nhập mã kích hoạt để hoàn tất.','notice success');return}currentUser=data.user;const {data:ok,error:redeemErr}=await sb.rpc('redeem_activation_code',{p_code:code});busySignup=false;await enterApp();if(redeemErr)authMessage(redeemErr.message,'notice error');else if(ok!==true)authMessage('Mã kích hoạt không đúng hoặc đã được dùng.','notice error');else toast('Tài khoản đã được kích hoạt')}catch(e){authMessage(e.message,'notice error')}finally{busySignup=false}};
+$('activateBtn').onclick=async()=>{try{const code=$('activateCode').value.trim();if(!code)throw Error('Hãy nhập mã kích hoạt.');const {data:ok,error}=await sb.rpc('redeem_activation_code',{p_code:code});if(error)throw error;if(ok!==true)throw Error('Mã kích hoạt không đúng hoặc đã được dùng.');$('activateCode').value='';await enterApp();if(myProfile?.is_active)toast('Tài khoản đã được kích hoạt')}catch(e){authMessage(e.message,'notice error')}};
+$('activateLogout').onclick=()=>sb.auth.signOut();
+$('resetBtn').onclick=async()=>{try{const email=$('loginEmail').value.trim();if(!email)throw Error('Nhập email trước.');const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;toast('Đã gửi email đặt lại mật khẩu')}catch(e){toast(e.message)}};
+function closeMenu(){$('nav').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')}
+$('menuBtn').onclick=e=>{e.stopPropagation();const o=$('nav').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',String(o))};
+document.addEventListener('click',e=>{if(!$('nav').contains(e.target)&&e.target!==$('menuBtn'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+$('logoutBtn').onclick=()=>{closeMenu();sb.auth.signOut()};
+$('nav').onclick=e=>{const b=e.target.closest('button[data-page]');if(b){go(b.dataset.page);closeMenu()}else if(e.target.closest('a'))closeMenu()};
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
+function go(page){if(page==='admin'&&!roleAdmin())return toast('Bạn không có quyền truy cập.');document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(page+'Page').classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('siteFooter').classList.toggle('hidden',page!=='home');if(page==='members')loadMembers();if(page==='profile')fillProfileForm();if(page==='admin')loadAdmin()}
+async function refreshAll(){await loadPosts();await loadStats()}
+async function loadStats(){const [m,p,media]=await Promise.all([sb.from('profiles').select('id',{count:'exact',head:true}).eq('is_active',true),sb.from('posts').select('id',{count:'exact',head:true}),sb.from('posts').select('id',{count:'exact',head:true}).not('media_path','is',null)]);$('statMembers').textContent=m.count??'—';$('statPosts').textContent=p.count??'—';$('statPhotos').textContent=media.count??'—'}
+async function mediaUrl(path){if(!path)return null;const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(path,3600);return error?null:data.signedUrl}
+async function loadPosts(){const {data,error}=await sb.from('posts').select('id,author_id,content,media_path,created_at,profiles!posts_author_id_fkey(display_name,role)').order('created_at',{ascending:false}).limit(50);if(error)throw error;postsCache=data||[];const html=[];for(const p of postsCache)html.push(await renderPost(p));$('feedPosts').innerHTML=html.join('')||'<div class="card empty">Chưa có bài viết. Hãy là người đầu tiên chia sẻ kỷ niệm nhé!</div>';$('homePosts').innerHTML=html.slice(0,2).join('')||'<div class="card empty">Chưa có kỷ niệm nào được đăng.</div>'}
+async function renderPost(p){const name=p.profiles?.display_name||'Thành viên';let media='';if(p.media_path){const url=await mediaUrl(p.media_path);if(url){const video=/\.(mp4|mov|webm|m4v)$/i.test(p.media_path);media=video?`<video class="media" controls playsinline src="${url}"></video>`:`<img class="media" loading="lazy" src="${url}" alt="Ảnh kỷ niệm">`}}
+ const {count}=await sb.from('reactions').select('id',{count:'exact',head:true}).eq('post_id',p.id);const {data:mine}=await sb.from('reactions').select('id').eq('post_id',p.id).eq('user_id',currentUser.id).maybeSingle();
+ const {data:comments}=await sb.from('comments').select('id,content,created_at,profiles!comments_author_id_fkey(display_name,role)').eq('post_id',p.id).order('created_at').limit(30);
+ return `<article class="card" data-post="${p.id}"><div class="posthead">${avatar(name)}<div><div class="postname">${safe(name)}${badge(p.profiles?.role)}</div><div class="small muted">${dateText(p.created_at)}</div></div>${(p.author_id===currentUser.id||roleAdmin())?`<button class="btn ghost small" style="margin-left:auto" onclick="deletePost('${p.id}')">Xóa</button>`:''}</div><div class="postbody">${safe(p.content||'')}</div>${media}<div class="postactions"><button class="${mine?'liked':''}" onclick="toggleLike('${p.id}')">♥ ${count||0} thích</button><button onclick="document.querySelector('#c-${p.id} input').focus()">▢ ${comments?.length||0} bình luận</button></div><div class="comments" id="c-${p.id}">${(comments||[]).map(c=>`<div class="comment"><b>${safe(c.profiles?.display_name||'Thành viên')}${badge(c.profiles?.role)}</b> <span class="small muted">${dateText(c.created_at)}</span><div>${safe(c.content)}</div></div>`).join('')}<div class="commentform"><input class="field" id="comment-${p.id}" placeholder="Viết bình luận..."><button class="btn secondary" onclick="addComment('${p.id}')">Gửi</button></div></div></article>`
+}
+
+// Giao diện soạn bài: hiển thị tên thành viên, đếm ký tự và xem trước tệp.
+function updateComposerIdentity(){
+  const name=myProfile?.display_name||currentUser?.email||'Thành viên';
+  $('composerName').innerHTML=safe(name)+badge(myProfile?.role);
+  $('composerAvatar').textContent=(name.trim().charAt(0)||'?').toUpperCase();
+}
+$('postText').addEventListener('input',()=>{
+  $('postCounter').textContent=$('postText').value.length+'/5000';
+});
+$('postFile').addEventListener('change',()=>{
+  const file=$('postFile').files[0];
+  const preview=$('postPreview');
+  preview.innerHTML='';
+  if(!file){
+    $('postFileName').textContent='Chưa chọn tệp';
+    preview.classList.add('hidden');
+    return;
+  }
+  $('postFileName').textContent=file.name;
+  preview.classList.remove('hidden');
+  const title=document.createElement('div');
+  title.className='small';
+  title.textContent='Xem trước: '+file.name;
+  preview.appendChild(title);
+  if(file.type.startsWith('image/')||file.type.startsWith('video/')){
+    const url=URL.createObjectURL(file);
+    let media;
+    if(file.type.startsWith('video/')){
+      media=document.createElement('video');
+      media.controls=true;
+      media.playsInline=true;
+    }else{
+      media=document.createElement('img');
+      media.alt='Ảnh xem trước bài đăng';
+    }
+    media.src=url;
+    preview.appendChild(media);
+  }
+  const remove=document.createElement('button');
+  remove.type='button';
+  remove.className='btn ghost small';
+  remove.textContent='Bỏ tệp đã chọn';
+  remove.onclick=()=>{
+    $('postFile').value='';
+    $('postFileName').textContent='Chưa chọn tệp';
+    preview.innerHTML='';
+    preview.classList.add('hidden');
+  };
+  preview.appendChild(remove);
+});
+
+$('publishBtn').onclick=async()=>{try{const content=$('postText').value.trim(),file=$('postFile').files[0];if(!content&&!file)throw Error('Hãy nhập nội dung hoặc chọn ảnh/video.');if(file&&file.size>50*1024*1024)throw Error('Tệp vượt quá 50 MB.');let path=null;if(file){const ext=(file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;const {error}=await sb.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});if(error)throw error}const {error}=await sb.from('posts').insert({author_id:currentUser.id,content,media_path:path,media_type:file?(file.type.startsWith('video/')?'video':'image'):null});if(error)throw error;$('postText').value='';$('postFile').value='';$('postCounter').textContent='0/5000';$('postFileName').textContent='Chưa chọn tệp';$('postPreview').innerHTML='';$('postPreview').classList.add('hidden');await refreshAll();toast('Đã đăng bài')}catch(e){toast(e.message)}};
+window.toggleLike=async id=>{const {data}=await sb.from('reactions').select('id').eq('post_id',id).eq('user_id',currentUser.id).maybeSingle();let r;if(data)r=await sb.from('reactions').delete().eq('id',data.id);else r=await sb.from('reactions').insert({post_id:id,user_id:currentUser.id});if(r.error)toast(r.error.message);else await loadPosts()};
+window.addComment=async id=>{const input=$('comment-'+id),content=input.value.trim();if(!content)return;const {error}=await sb.from('comments').insert({post_id:id,author_id:currentUser.id,content});if(error)toast(error.message);else await loadPosts()};
+window.deletePost=async id=>{if(!confirm('Bạn chắc chắn muốn xóa bài viết này?'))return;const {error}=await sb.from('posts').delete().eq('id',id);if(error)toast(error.message);else{await refreshAll();toast('Đã xóa bài viết')}};
+async function loadMembers(){const {data,error}=await sb.from('profiles').select('id,display_name,role,bio,created_at').eq('is_active',true).order('display_name');if(error)return toast(error.message);window.membersData=data||[];drawMembers()}
+function drawMembers(){const q=$('memberSearch').value.toLowerCase();$('memberList').innerHTML=window.membersData.filter(m=>(m.display_name||'').toLowerCase().includes(q)).map(m=>`<div class="member">${avatar(m.display_name)}<div class="grow"><b>${safe(m.display_name||'Thành viên')}${badge(m.role)}</b><div class="small muted">${m.id===currentUser.id?'Bạn · ':''}${roleText(m.role)}</div>${m.bio?`<div class="bio">${safe(m.bio)}</div>`:''}</div><span class="pill">${roleText(m.role)}</span></div>`).join('')||'<div class="empty">Không tìm thấy thành viên.</div>'}
+$('memberSearch').oninput=drawMembers;
+async function loadAdmin(){if(!roleAdmin())return;const {data,error}=await sb.from('profiles').select('id,display_name,role,is_active').order('created_at',{ascending:false});if(error)return toast(error.message);$('adminMembers').innerHTML=(data||[]).map(m=>`<div class="member">${avatar(m.display_name)}<div class="grow"><b>${safe(m.display_name||'Thành viên')}${badge(m.role)}</b><div class="small muted">${roleText(m.role)} · ${m.is_active?'Đang hoạt động':'Chưa kích hoạt'}</div></div></div>`).join('')}
+$('makeCodeBtn').onclick=async()=>{try{const abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',buf=crypto.getRandomValues(new Uint8Array(10)),code=Array.from(buf,b=>abc[b%abc.length]).join('');if($('codeRole').value==='Admin'&&rk(myProfile.role)!=='owner')throw Error('Chỉ Owner mới được tạo mã Admin.');const {error}=await sb.rpc('create_activation_code',{p_code:code,p_role:$('codeRole').value});if(error)throw error;$('newCode').textContent='Mã kích hoạt: '+code+' — dùng một lần, hãy sao chép và gửi riêng cho thành viên.';$('newCode').className='notice success';$('codeLabel').value=''}catch(e){toast(e.message)}};
+$('createUserBtn').onclick=async()=>{try{const name=$('newName').value.trim(),email=$('newEmail').value.trim(),password=$('newPassword').value,role=$('newRole').value;if(!name||!email||password.length<8)throw Error('Nhập đủ tên, email và mật khẩu tối thiểu 8 ký tự.');if(role==='admin'&&rk(myProfile.role)!=='owner')throw Error('Chỉ Owner mới được tạo Admin.');const {data:{session}}=await sb.auth.getSession();const {data,error}=await sb.functions.invoke('admin-create-user',{body:{name,email,password,role},headers:{Authorization:'Bearer '+session.access_token}});if(error)throw error;if(data?.error)throw Error(data.error);$('createdUser').textContent='Đã tạo tài khoản cho '+email+'. Hãy gửi thông tin đăng nhập riêng cho thành viên.';$('createdUser').className='notice success';$('createdUser').classList.remove('hidden');$('newPassword').value='';await loadAdmin()}catch(e){toast(e.message)}};
+
+// ===== Hồ sơ cá nhân =====
+function pfNotice(id,msg,type){const el=$(id);el.textContent=msg;el.className='notice pmsg '+(type||'');}
+function fillProfileForm(){
+  if(!myProfile||!currentUser)return;
+  const name=myProfile.display_name||'';
+  $('pfAvatar').textContent=(name.trim().charAt(0)||'?').toUpperCase();
+  $('pfName').innerHTML=safe(name)+badge(myProfile.role);
+  $('pfRole').textContent=roleText(myProfile.role);
+  $('pfDisplayName').value=name;
+  $('pfBio').value=myProfile.bio||'';
+  $('pfBioCount').textContent=($('pfBio').value.length)+'/300';
+  $('pfEmail').textContent=currentUser.email||'';
+  ['pfEmailMsg','pfPassMsg'].forEach(i=>$(i).classList.add('hidden'));
+}
+$('pfBio').addEventListener('input',()=>{$('pfBioCount').textContent=$('pfBio').value.length+'/300'});
+$('userLabel').onclick=()=>go('profile');
+$('pfSaveBtn').onclick=async()=>{
+  const btn=$('pfSaveBtn');btn.disabled=true;
+  try{
+    const name=$('pfDisplayName').value.trim(),bio=$('pfBio').value.trim();
+    if(!name)throw Error('Tên hiển thị không được để trống.');
+    if(name.length>60)throw Error('Tên hiển thị tối đa 60 ký tự.');
+    if(bio.length>300)throw Error('Tiểu sử tối đa 300 ký tự.');
+    const {data,error}=await sb.from('profiles').update({display_name:name,bio}).eq('id',currentUser.id).select('*').single();
+    if(error)throw error;
+    myProfile=data;
+    $('userLabel').innerHTML=safe(myProfile.display_name)+badge(myProfile.role);
+    updateComposerIdentity();fillProfileForm();
+    try{await refreshAll()}catch(_){}
+    toast('Đã lưu thông tin');
+  }catch(e){toast(e.message||String(e))}
+  finally{btn.disabled=false}
+};
+$('pfEmailBtn').onclick=async()=>{
+  const btn=$('pfEmailBtn');btn.disabled=true;
+  try{
+    const email=$('pfNewEmail').value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error('Email không hợp lệ.');
+    if(email===(currentUser.email||'').toLowerCase())throw Error('Đây đang là email hiện tại của bạn.');
+    const {error}=await sb.auth.updateUser({email},{emailRedirectTo:location.origin+location.pathname});
+    if(error)throw error;
+    $('pfNewEmail').value='';
+    pfNotice('pfEmailMsg','Đã gửi email xác nhận. Hãy mở thư (có thể cần xác nhận ở cả email cũ và email mới) để hoàn tất đổi email. Trước khi xác nhận, bạn vẫn đăng nhập bằng email hiện tại.','success');
+  }catch(e){pfNotice('pfEmailMsg',e.message||String(e),'error')}
+  finally{btn.disabled=false}
+};
+$('pfPassBtn').onclick=async()=>{
+  const btn=$('pfPassBtn');btn.disabled=true;
+  try{
+    const oldp=$('pfOldPass').value,np=$('pfNewPass').value,np2=$('pfNewPass2').value;
+    if(!oldp)throw Error('Hãy nhập mật khẩu hiện tại.');
+    if(np.length<8)throw Error('Mật khẩu mới phải có ít nhất 8 ký tự.');
+    if(np!==np2)throw Error('Hai ô mật khẩu mới chưa giống nhau.');
+    if(np===oldp)throw Error('Mật khẩu mới phải khác mật khẩu hiện tại.');
+    const {error:authErr}=await sb.auth.signInWithPassword({email:currentUser.email,password:oldp});
+    if(authErr)throw Error('Mật khẩu hiện tại không đúng.');
+    const {error}=await sb.auth.updateUser({password:np});
+    if(error)throw error;
+    ['pfOldPass','pfNewPass','pfNewPass2'].forEach(i=>$(i).value='');
+    pfNotice('pfPassMsg','Đã đổi mật khẩu thành công.','success');
+  }catch(e){pfNotice('pfPassMsg',e.message||String(e),'error')}
+  finally{btn.disabled=false}
+};
+start().catch(e=>{showAuth();authMessage(e.message,'notice error')});
+</script>
+</body></html>
